@@ -1,0 +1,20 @@
+After Rain / Web audio credits
+
+Rain.ogg: rain ambience by alex36917
+https://freesound.org/people/alex36917/sounds/524605/
+Creative Commons Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/
+Edited for Blanket by Porrumentzio: https://github.com/rafaelmardojai/blanket/blob/master/SOUNDS_LICENSING.md
+Excerpt high-pass filtered, level adjusted and crossfaded into a shorter mono loop.
+
+Remaining recordings: Creative Commons Zero 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+Converted to mono Opus; trimmed, filtered, layered and pitch/level adjusted for the game.
+GhostCry / GhostCatch: Female Scream 1, AuraVoice (Nocturnal_Vanguard), https://opengameart.org/content/female-scream-1
+ThunderFar: Rain + Long Thunder, WuxiaScrub, https://opengameart.org/content/rain-long-thunder
+
+Freesound credits (prefix each ID with https://freesound.org/s/):
+GhostLament: breath and gasp edits by the game team, tcrocker68 #235593, #235586
+HeroBreath, HeroEffort, HeroHurt: Artmasterrich #345464, #345433, #345438
+HeroStartle: jawbutch #344407
+WetStep01-08: Footsteps Rock - Wet boots, walk & run, Vrymaa #770085
+Torch, Keyring, Latch, Roller: Rudmer_Rotteveel #457458, Lightnessko #390324, Sejebel #395278, Areti18 #394947
+HandWood, Rack, Cans, Cloth: spookymodem #202106, Hakren #372877, rambler52 #567743, RutgerMuller #103994

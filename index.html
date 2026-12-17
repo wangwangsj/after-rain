@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<title>後巷 · 雨夜</title><link rel="icon" href="mark.webp">
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;touch-action:none;background:#071216;color:#f9ecd4;user-select:none;font:16px system-ui,"Microsoft YaHei",sans-serif}
+canvas,#lens,#veil,#screen,#play{position:fixed;inset:0;width:100%;height:100%}
+#lens{pointer-events:none}#veil{background:radial-gradient(ellipse at center,transparent 28%,rgba(2,5,7,.25) 69%,rgba(1,4,5,.84) 107%);pointer-events:none}
+#screen{display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(#080d1150,#09111374 50%,#010407de);text-align:center;cursor:pointer}
+#screen small,#screen h1{font-family:serif;letter-spacing:.42em;color:#e8b56c;font-weight:600;text-shadow:0 1px 8px black}
+#logo{width:min(57vw,60vh,480px);margin:1.5vh 0 3vh;filter:drop-shadow(1px 8px 16px #000a)}
+#screen h1{font-size:clamp(26px,5vw,58px);margin:4vh 0 7vh}
+#start{font:600 clamp(15px,2vw,19px) serif;letter-spacing:.25em;background:#0a1011b5;color:#fff1d7;border:1px solid #e9d5ac9a;padding:.85em 2em;cursor:pointer}
+#start:hover{background:#843325}
+#controls{position:absolute;bottom:5%;width:100%;font-size:clamp(11px,2.1vh,16px);letter-spacing:.05em;opacity:.85}
+#play{pointer-events:none;text-shadow:0 2px 3px #000,0 0 8px #000}#quest{position:absolute;top:6%;left:4%;padding-left:12px;border-left:3px solid #c9985e;letter-spacing:.06em}
+#hint,#toast{position:absolute;left:50%;top:65%;transform:translateX(-50%);background:#080c0bb0;padding:.45em .8em;white-space:nowrap}
+#toast{top:80%;background:none;color:#fcce91}#dot{position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:#fff9}
+#hint:empty,#toast:empty,[hidden]{display:none!important}
+.touch{display:none}
+@media(pointer:coarse){.touch{display:block;position:absolute;bottom:9%;border:1px solid #ffebc780;border-radius:50%;width:66px;height:66px;background:#05131777;color:white;pointer-events:auto;font-size:15px}#walk{left:7%}#do{right:7%}#quest{font-size:13px}}
+</style></head><body>
+<canvas id="world"></canvas><canvas id="lens"></canvas><div id="veil"></div>
+<div id="play" hidden><div id="quest"></div><div id="dot"></div><div id="hint"></div><div id="toast"></div><button class="touch" id="walk">快跑</button><button class="touch" id="do">互动</button></div>
+<div id="screen"><small>九龍 ／ 雨夜</small><img id="logo" src="mark.webp" alt="後巷"><h1 id="final" hidden></h1>
+<button id="start">雨巷加载中…</button><div id="controls">WASD 移动　鼠标 环顾　Shift 奔跑　E 互动　空格 翻越　F 手电　P 暂停</div></div>
+<a href="./sfx/CREDITS.txt" target="_blank" rel="noopener" style="position:fixed;bottom:3px;right:8px;color:#d7cdc387;font-size:10px">声音署名</a>
+<script type="module">
+try{
+const chunks=await Promise.all(Array.from({length:8},async(_,i)=>{
+ const r=await fetch('./lib/core'+i+'.bin'); if(!r.ok)throw Error('资源下载失败');return r.arrayBuffer()
+}))
+const code=await new Response(new Blob(chunks).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+const T=await import(URL.createObjectURL(new Blob([code],{type:'text/javascript'})))
+const {game}=await import('./main.js');game(T)
+}catch(e){document.querySelector('#start').textContent='加载失败 · 点击重试';document.querySelector('#start').onclick=()=>location.reload();console.error(e)}
+</script></body></html>
